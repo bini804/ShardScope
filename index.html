@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShardScope</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--a:#006854;--t:#e0f6ed;--glow:#77e8cb">
+  <header>
+    <nav><b><i>◎</i>ShardScope</b><span>DISTRIBUTED SYSTEMS</span></nav>
+    <h1>Where do the keys go?</h1>
+    <p>Compare consistent hashing with modulo placement as servers join or leave a cluster.</p>
+  </header>
+  <main>
+    <aside><h2>Cluster setup</h2>
+<label>Starting servers<input id="nodes" type="number" min="2" max="8" value="4"></label>
+<label>Membership change<select id="change"><option value="1">Add one server</option><option value="-1">Remove last server</option></select></label>
+<label>Keys to distribute<select id="count"><option>100</option><option>1000</option><option selected>10000</option><option>50000</option></select></label>
+<label>Virtual nodes per server<select id="copies"><option>1</option><option>8</option><option selected>32</option><option>128</option></select></label>
+<button id="go" class="primary">Compare placement →</button>
+<label>Trace any key<input id="key" maxlength="120" value="item-3"></label>
+<div id="trace"></div>
+
+      <div class="row"><button id="reset">Load example</button><button id="save">Export JSON ↓</button></div>
+      <div id="notice" role="alert"></div>
+    </aside>
+    <section aria-label="Analysis">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      
+<div class="row"><h2>Keys that change servers</h2><span class="badge" id="summary"></span></div>
+<div id="bars"></div>
+<div class="split"><div id="ring"></div><div><h2>Server load</h2><small>Consistent hashing · before → after</small><div id="loads"></div></div></div>
+<small>Ring arcs show ownership after the change. The black dot marks the traced key.</small>
+<details><summary>Inspect the first 50 keys</summary><div id="rows" class="scroll"></div></details>
+
+    </section>
+  </main>
+  <footer class="row"><span>ASTRA LABS　 /　 ShardScope</span><span>Runs locally · No account needed</span></footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
